@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------------------
+# Summary by tool. These counts match the CV; update them as maintainers reply.
+# ---------------------------------------------------------------------------
+tools:
+  - name: MBCheck
+    where: Linux kernel
+    found: 47
+    detail: across 7 subsystems
+    status: "41 patches: 5 confirmed, 2 merged, 15 under review"
+    link: https://github.com/ssrg-vt/mbcheck
+  - name: DOVE
+    where: Linux drivers (arm64)
+    found: 29
+    detail: across 7 subsystems
+    status: Each with a validated one-line fix
+  - name: LPCheck
+    where: Kernel livepatching
+    found: 4
+    detail: 1 kernel, 3 generator
+    status: Kernel fix under discussion with RCU/livepatch maintainers
+  - name: TSan-WMM
+    where: C++/Rust user space
+    found: 24
+    detail: across 18 projects
+    status: 24 patches submitted
+  - name: Sanitizing the Sanitizers
+    where: Race detectors and verifiers
+    found: 9
+    detail: TSan (LLVM, GCC), GenMC, Dat3M
+    status: 9 patches submitted
+  - name: GPU race checker
+    where: CUDA code
+    found: 1
+    detail: NVIDIA threadFenceReduction sample
+    status: Reported
+
+# ---------------------------------------------------------------------------
+# Individual bugs. Add one entry per bug; the page groups them by tool.
+# status: reported | confirmed | under-review | merged | fixed | wontfix
+# ---------------------------------------------------------------------------
+bugs: []
+#  - tool: MBCheck                      # must match a name under tools
+#    title: Missing acquire on ring-buffer head
+#    area: net/core                      # subsystem, project or file
+#    status: merged
+#    date: 2026-09-14
+#    link: https://lore.kernel.org/...    # patch, issue or mailing-list thread

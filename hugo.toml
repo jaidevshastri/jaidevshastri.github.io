@@ -1,0 +1,75 @@
+baseURL = "https://jaidevshastri.github.io/"
+locale = "en-us"
+title = "Jaidev Shastri"
+theme = "PaperMod"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]   # JSON powers the search page
+
+[params]
+  env = "production"
+  author = "Jaidev Shastri"
+  description = "Jaidev Shastri: memory models, compilers and concurrency, from the Linux kernel to GPU kernels."
+  defaultTheme = "auto"            # follows the visitor's light/dark setting
+  ShowReadingTime = true
+  ShowCodeCopyButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowToc = true
+  TocOpen = false
+
+  [params.homeInfoParams]
+    Title = "Jaidev Shastri"
+    Content = """
+I work on concurrency bugs, mostly the memory-ordering kind that tests rarely catch.
+
+I'm finishing my PhD at Virginia Tech with Prof. Binoy Ravindran, building compiler-based tools that check the Linux kernel, C/C++ libraries and GPU kernels against their memory models. Before that I spent four years at Intel on the Windows kernel and Hyper-V, and three at Bosch on automotive firmware.
+
+This site has my [publications](/publications/), the [bugs](/bugs/) my tools have found, and notes on what I'm working on.
+"""
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/jaidevshastri"
+  [[params.socialIcons]]
+    name = "linkedin"
+    url = "https://www.linkedin.com/in/jaidevshastri/"
+  [[params.socialIcons]]
+    name = "email"
+    url = "mailto:jaidevshastri@vt.edu"
+  [[params.socialIcons]]
+    name = "cv"
+    url = "/cv/JaidevShastri_CV.pdf"
+
+[menu]
+  [[menu.main]]
+    name = "Blog"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    name = "Publications"
+    url = "/publications/"
+    weight = 20
+  [[menu.main]]
+    name = "Bugs"
+    url = "/bugs/"
+    weight = 30
+  [[menu.main]]
+    name = "CV"
+    url = "/cv/JaidevShastri_CV.pdf"
+    weight = 40
+  [[menu.main]]
+    name = "Tags"
+    url = "/tags/"
+    weight = 50
+  [[menu.main]]
+    name = "Search"
+    url = "/search/"
+    weight = 60
+
+[markup.goldmark.renderer]
+  unsafe = true                    # allow raw HTML inside Markdown posts

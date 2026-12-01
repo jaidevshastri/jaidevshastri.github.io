@@ -1,0 +1,22 @@
+# Each entry shows on /publications/. Your name is bolded automatically.
+conference:
+  - title: "MBCheck: Practical Static Analysis Framework for Detecting Memory Ordering Violations under WMM"
+    authors: "Jaidev Shastri, Binoy Ravindran"
+    venue: "ACM SIGOPS ATC 2026"
+    links:
+      - { name: "DOI",  url: "https://doi.org/10.1145/3828523.3857079" }
+      - { name: "Code", url: "https://github.com/ssrg-vt/mbcheck" }
+      - { name: "Talk", url: "https://atc.sigops.org/2026/schedule.html" }
+  - title: "Dapper: A Lightweight and Extensible Framework for Live Program State Rewriting"
+    authors: "Abhishek Bapat, Jaidev Shastri, Xiaoguang Wang, Abilesh Sundarasamy, Binoy Ravindran"
+    venue: "IEEE ICDCS 2024"
+    links:
+      - { name: "DOI",          url: "https://doi.org/10.1109/ICDCS60910.2024.00074" }
+      - { name: "Code & Talk",  url: "https://dapper-project.github.io/" }
+
+preprints:
+  - title: "HMTRace: Hardware-Assisted Memory-Tagging based Dynamic Data Race Detection"
+    authors: "Jaidev Shastri, Xiaoguang Wang, Basavesh Ammanaghatta Shivakumar, Freek Verbeek, Binoy Ravindran"
+    venue: "arXiv 2024"
+    links:
+      - { name: "PDF", url: "https://arxiv.org/abs/2404.19139" }

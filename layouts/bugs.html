@@ -1,0 +1,55 @@
+{{- define "main" }}
+{{- $data := hugo.Data.bugs }}
+{{- $total := 0 }}
+{{- range $data.tools }}{{ $total = add $total .found }}{{ end }}
+<article class="post-single">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+  </header>
+  <div class="post-content md-content">
+    {{ .Content }}
+
+    <h2 id="summary">By tool</h2>
+    <div class="table-wrap">
+      <table class="bug-table">
+        <thead><tr><th>Tool</th><th>Where</th><th class="num">Found</th><th>Status</th></tr></thead>
+        <tbody>
+          {{- range $data.tools }}
+          <tr>
+            <td class="tool">{{ with .link }}<a href="{{ . }}">{{ end }}{{ .name }}{{ with .link }}</a>{{ end }}</td>
+            <td>{{ .where }}{{ with .detail }}<span class="detail">{{ . }}</span>{{ end }}</td>
+            <td class="num">{{ .found }}</td>
+            <td>{{ .status }}</td>
+          </tr>
+          {{- end }}
+        </tbody>
+        <tfoot><tr><td>Total</td><td></td><td class="num">{{ $total }}</td><td></td></tr></tfoot>
+      </table>
+    </div>
+
+    {{- $bugs := $data.bugs | default slice }}
+    {{- range $data.tools }}
+      {{- $items := where $bugs "tool" .name }}
+      {{- if $items }}
+      <h2 id="{{ .name | urlize }}">{{ .name }}</h2>
+      <div class="table-wrap">
+        <table class="bug-table">
+          <thead><tr><th>Bug</th><th>Area</th><th>Status</th><th>Date</th></tr></thead>
+          <tbody>
+            {{- range sort $items "date" "desc" }}
+            <tr>
+              <td>{{ with .link }}<a href="{{ . }}">{{ end }}{{ .title }}{{ with .link }}</a>{{ end }}</td>
+              <td class="area">{{ .area }}</td>
+              <td><span class="status status-{{ .status | urlize }}">{{ .status }}</span></td>
+              <td class="date">{{ .date }}</td>
+            </tr>
+            {{- end }}
+          </tbody>
+        </table>
+      </div>
+      {{- end }}
+    {{- end }}
+  </div>
+</article>
+{{- end }}
