@@ -24,12 +24,13 @@ enableRobotsTXT = true
 
   [params.homeInfoParams]
     Title = "Jaidev Shastri"
+    Photo = "images/profile.jpg"   # in assets/images/
     Content = """
 I work on concurrency bugs, mostly the memory-ordering kind that tests rarely catch.
 
 I'm finishing my PhD at Virginia Tech with Prof. Binoy Ravindran, building compiler-based tools that check the Linux kernel, C/C++ libraries and GPU kernels against their memory models. Before that I spent four years at Intel on the Windows kernel and Hyper-V, and three at Bosch on automotive firmware.
 
-This site has my [publications](/publications/), the [bugs](/bugs/) my tools have found, and notes on what I'm working on.
+This site has my [publications](/publications/), my [projects](/projects/), the [bugs](/bugs/) my tools have found, and notes on what I'm working on.
 """
 
   [[params.socialIcons]]
@@ -43,7 +44,7 @@ This site has my [publications](/publications/), the [bugs](/bugs/) my tools hav
     url = "mailto:jaidevshastri@vt.edu"
   [[params.socialIcons]]
     name = "cv"
-    url = "/cv/JaidevShastri_CV.pdf"
+    url = "/cv/"
 
 [menu]
   [[menu.main]]
@@ -55,12 +56,16 @@ This site has my [publications](/publications/), the [bugs](/bugs/) my tools hav
     url = "/publications/"
     weight = 20
   [[menu.main]]
+    name = "Projects"
+    url = "/projects/"
+    weight = 25
+  [[menu.main]]
     name = "Bugs"
     url = "/bugs/"
     weight = 30
   [[menu.main]]
     name = "CV"
-    url = "/cv/JaidevShastri_CV.pdf"
+    url = "/cv/"
     weight = 40
   [[menu.main]]
     name = "Tags"

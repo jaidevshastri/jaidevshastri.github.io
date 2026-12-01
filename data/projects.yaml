@@ -1,0 +1,26 @@
+# Each entry shows on /projects/. Add `link:` (repo or write-up) when one is public.
+- name: TSan-WMM
+  summary: An LLVM ThreadSanitizer extension that finds C/C++11 weak-memory bugs by replaying the real program with RC11-consistent edits.
+  result: 24 new bugs in 18 projects, including oneTBB, libc++ and NVIDIA stdexec. Stock TSan misses 6 of them, and it reports no false positives on 1,313 race-free programs.
+  tags: [LLVM, ThreadSanitizer, C11 memory model]
+- name: DOVE
+  summary: A model checker for CPU–device DMA memory-ordering bugs in arm64 Linux drivers.
+  result: Checked 3,922 sites across 202 driver directories of Linux 7.3 and found 29 new bugs in Ethernet, wireless, storage, RDMA and Bluetooth drivers, each with a validated one-line fix.
+  tags: [Linux drivers, arm64, model checking]
+- name: Sanitizing the Sanitizers
+  summary: Turns weak-memory litmus tests into C/C++ programs with proven expected outcomes, then checks race detectors and model checkers against them.
+  result: About 43K generated programs found 9 bugs in ThreadSanitizer (LLVM and GCC), GenMC and Dat3M.
+  tags: [testing, race detectors, litmus tests]
+- name: GPU weak-memory race detection
+  summary: A SAT-based checker for data races under the PTX memory model, working from traces recorded without disturbing the GPU.
+  result: Scales to 8,192-thread launches, far past what Dat3M can check. No false reports on CUTLASS, vLLM, CUB and cuda-samples; found a race in NVIDIA's threadFenceReduction sample.
+  tags: [CUDA, PTX, SAT]
+- name: GPU memory model
+  summary: A scoped GPU memory model written in cat, validated on x86, Arm and NVIDIA hardware.
+  tags: [cat, herd7, memory models]
+- name: Mechanized proof of a lock-free queue
+  summary: A Rocq/Iris proof of a lock-free queue in concurrent separation logic.
+  tags: [Rocq, Iris]
+- name: ML kernels
+  summary: SGEMM and fused attention kernels in CUDA and Triton.
+  tags: [CUDA, Triton]

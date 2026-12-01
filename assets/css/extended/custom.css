@@ -32,3 +32,24 @@
 .pub-authors, .pub-venue { color: var(--secondary); }
 .pub-venue { font-style: italic; }
 .pub-links { font-size: 0.9rem; }
+
+/* Homepage photo */
+.home-intro { display: flex; gap: 2rem; align-items: flex-start; justify-content: space-between; }
+.home-text { flex: 1; min-width: 0; }
+.home-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin-top: 0.4rem; }
+@media (max-width: 600px) {
+  .home-intro { flex-direction: column-reverse; gap: 1rem; }
+  .home-photo { width: 112px; height: 112px; }
+}
+
+/* CV page */
+.cv-header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.cv-download { font-size: 0.95rem; color: var(--accent-2); text-decoration: underline; text-underline-offset: 2px; }
+.cv-pages canvas { display: block; max-width: 100%; margin: 0 auto 1.25rem; background: #fff; border: 1px solid var(--border); border-radius: 4px; }
+
+/* Projects page */
+.project { margin-bottom: 1.75rem; }
+.post-content .project h2 { margin: 0 0 0.4rem; font-size: 1.25rem; }
+.post-content .project p { margin: 0 0 0.35rem; }
+.project-result { color: var(--secondary); }
+.project-tags { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.85rem; color: var(--secondary); }

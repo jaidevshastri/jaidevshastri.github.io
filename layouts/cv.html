@@ -1,0 +1,49 @@
+{{- define "main" }}
+{{- $pdf := .Resources.GetMatch (.Params.pdf | default "*.pdf") }}
+<article class="post-single">
+  <header class="post-header cv-header">
+    <h1 class="post-title">{{ .Title }}</h1>
+    {{- with $pdf }}
+    <a class="cv-download" href="{{ .RelPermalink }}" download>Download PDF</a>
+    {{- end }}
+  </header>
+  {{- with $pdf }}
+  <div id="cv-pages" class="cv-pages" data-src="{{ .RelPermalink }}">
+    <p class="cv-fallback">Loading the CV. If it doesn't appear, <a href="{{ .RelPermalink }}">open the PDF</a>.</p>
+  </div>
+  <script src="{{ "js/pdfjs/pdf.min.js" | relURL }}"></script>
+  <script>
+  (function () {
+    var box = document.getElementById('cv-pages');
+    if (!window.pdfjsLib) return;   // fallback link stays visible
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '{{ "js/pdfjs/pdf.worker.min.js" | relURL }}';
+    var doc = null, lastWidth = 0;
+    function render() {
+      var width = box.clientWidth;
+      if (!doc || Math.abs(width - lastWidth) < 40) return;
+      lastWidth = width;
+      var ratio = window.devicePixelRatio || 1;
+      box.innerHTML = '';
+      for (var n = 1; n <= doc.numPages; n++) {
+        (function (canvas) {
+          box.appendChild(canvas);
+          doc.getPage(n).then(function (page) {
+            var base = page.getViewport({ scale: 1 });
+            var vp = page.getViewport({ scale: (width / base.width) * ratio });
+            canvas.width = vp.width; canvas.height = vp.height;
+            canvas.style.width = width + 'px';
+            canvas.setAttribute('aria-label', 'CV page ' + page.pageNumber);
+            page.render({ canvasContext: canvas.getContext('2d'), viewport: vp });
+          });
+        })(document.createElement('canvas'));
+      }
+    }
+    pdfjsLib.getDocument(box.dataset.src).promise.then(function (d) { doc = d; render(); });
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(render, 200); });
+  })();
+  </script>
+  {{- else }}
+  <p>CV file not found. Put the PDF in <code>content/cv/</code>.</p>
+  {{- end }}
+</article>
+{{- end }}

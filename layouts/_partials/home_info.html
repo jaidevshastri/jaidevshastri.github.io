@@ -1,0 +1,24 @@
+{{- with site.Params.homeInfoParams }}
+<article class="first-entry home-info">
+  <div class="home-intro">
+    <div class="home-text">
+      <header class="entry-header">
+        <h1>{{ .Title | markdownify }}</h1>
+      </header>
+      <div class="entry-content md-content">
+        {{ $opts := dict "display" "block" }}
+        {{ .Content | $.Page.RenderString $opts }}
+      </div>
+    </div>
+    {{- with .Photo }}
+    {{- with resources.Get . }}
+    {{- $img := .Fill "320x320 Center q85" }}
+    <img class="home-photo" src="{{ $img.RelPermalink }}" width="160" height="160" alt="Photo of {{ site.Params.author }}">
+    {{- end }}
+    {{- end }}
+  </div>
+  <footer class="entry-footer">
+    {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+  </footer>
+</article>
+{{- end -}}
